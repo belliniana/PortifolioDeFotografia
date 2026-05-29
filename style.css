@@ -1,0 +1,583 @@
+html{
+    scroll-behavior: smooth;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background: #020617;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before{
+    content: "";
+
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    background: rgba(124,58,237,0.15);
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    top: 20%;
+    left: 10%;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.blur{
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+}
+
+.blur--1{
+    background: #7c3aed;
+    top: -120px;
+    left: -120px;
+}
+
+.blur--2{
+    background: #2563eb;
+    bottom: -120px;
+    right: -120px;
+}
+
+.hero{
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 40px 8%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+    linear-gradient(rgba(2,6,23,0.75), rgba(2,6,23,0.95)),
+    url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1800&auto=format&fit=crop');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    animation: fadeUp 1s ease;
+}
+
+.navbar{
+    position: sticky;
+
+    top: 20px;
+
+    width: 100%;
+
+    padding: 20px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255,255,255,0.03);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(14px);
+
+    z-index: 1000;
+}
+
+.logo{
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    list-style: none;
+}
+
+.menu a{
+    text-decoration: none;
+    color: white;
+    font-size: 0.95rem;
+
+    position: relative;
+
+    transition: 0.3s;
+}
+
+.menu a::after{
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -6px;
+
+    width: 0%;
+    height: 2px;
+
+    background: #c084fc;
+
+    transition: 0.4s;
+}
+
+.menu a:hover::after{
+    width: 100%;
+}
+
+.menu a:hover{
+    color: #c084fc;
+}
+
+.hero__conteudo{
+    max-width: 750px;
+    margin-top: 120px;
+}
+
+.hero__conteudo span{
+    color: #c084fc;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+}
+
+.hero__conteudo h1{
+    font-size: 5rem;
+    line-height: 1.05;
+
+    margin: 25px 0;
+}
+
+.hero__conteudo p{
+    max-width: 650px;
+
+    color: #cbd5e1;
+
+    line-height: 1.9;
+
+    font-size: 1.1rem;
+
+    margin-bottom: 40px;
+}
+
+.hero__botoes{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.botao{
+    padding: 16px 28px;
+
+    border-radius: 14px;
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    transition: 0.4s;
+}
+
+.botao:hover{
+    transform: translateY(-6px) scale(1.03);
+}
+
+.botao--principal{
+    background: #7c3aed;
+    color: white;
+
+    box-shadow:
+    0 10px 40px rgba(124,58,237,0.4);
+}
+
+.botao--secundario{
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.infos{
+    width: 100%;
+
+    padding: 100px 8%;
+
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+
+    animation: fadeUp 1s ease;
+}
+
+.info{
+    width: 280px;
+
+    padding: 40px;
+
+    background: rgba(255,255,255,0.06);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.3);
+
+    text-align: center;
+
+    transition: 0.4s;
+}
+
+.info:hover{
+    transform: translateY(-10px);
+}
+
+.info h2{
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.info span{
+    color: #94a3b8;
+}
+
+.galeria{
+    width: 100%;
+
+    padding: 20px 8% 120px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    grid-auto-rows: 260px;
+
+    gap: 25px;
+
+    animation: fadeUp 1s ease;
+}
+
+.foto{
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    cursor: pointer;
+
+    animation: reveal 1s ease both;
+}
+
+.foto::before{
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(124,58,237,0.25)
+    );
+
+    opacity: 0;
+
+    transition: 0.4s;
+
+    z-index: 1;
+}
+
+.foto:hover::before{
+    opacity: 1;
+}
+
+.foto img{
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.6s;
+}
+
+.foto:hover img{
+    transform: scale(1.12) rotate(2deg);
+}
+
+.overlay{
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    padding: 30px;
+
+    opacity: 0;
+
+    transition: 0.4s;
+
+    z-index: 2;
+}
+
+.foto:hover .overlay{
+    opacity: 1;
+}
+
+.overlay h3{
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.overlay p{
+    color: #cbd5e1;
+}
+
+.foto1{
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.foto4{
+    grid-row: span 2;
+}
+
+.foto7{
+    grid-column: span 2;
+}
+
+.sobre{
+    width: 100%;
+
+    padding: 120px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+
+    flex-wrap: wrap;
+
+    animation: fadeUp 1s ease;
+}
+
+.sobre__imagem{
+    flex: 1;
+    min-width: 320px;
+}
+
+.sobre__imagem img{
+    width: 100%;
+    border-radius: 30px;
+
+    box-shadow:
+    0 10px 50px rgba(0,0,0,0.5);
+}
+
+.sobre__conteudo{
+    flex: 1;
+    min-width: 320px;
+}
+
+.sobre__conteudo span{
+    color: #c084fc;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+}
+
+.sobre__conteudo h2{
+    font-size: 3.5rem;
+    line-height: 1.1;
+
+    margin: 25px 0;
+}
+
+.sobre__conteudo p{
+    color: #cbd5e1;
+
+    line-height: 1.9;
+
+    margin-bottom: 40px;
+}
+
+.footer{
+    width: 100%;
+
+    padding: 70px 8%;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer h2{
+    margin-bottom: 15px;
+}
+
+.footer p{
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+.footer__social{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer__social a{
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.05);
+
+    color: white;
+
+    text-decoration: none;
+
+    transition: 0.4s;
+}
+
+.footer__social a:hover{
+    background: #7c3aed;
+
+    transform: translateY(-6px);
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes reveal{
+
+    from{
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@media(max-width: 1100px){
+
+    .hero__conteudo h1{
+        font-size: 4rem;
+    }
+
+    .galeria{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 768px){
+
+    .navbar{
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .menu{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero{
+        text-align: center;
+    }
+
+    .hero__conteudo{
+        margin-top: 80px;
+    }
+
+    .hero__conteudo h1{
+        font-size: 3rem;
+    }
+
+    .hero__conteudo p{
+        margin-inline: auto;
+    }
+
+    .hero__botoes{
+        justify-content: center;
+    }
+
+    .sobre{
+        text-align: center;
+    }
+
+}
+
+@media(max-width: 600px){
+
+    .galeria{
+        grid-template-columns: 1fr;
+    }
+
+    .foto1,
+    .foto4,
+    .foto7{
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .hero__conteudo h1{
+        font-size: 2.3rem;
+    }
+
+    .sobre__conteudo h2{
+        font-size: 2.3rem;
+    }
+
+}
